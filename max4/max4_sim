@@ -1,0 +1,57 @@
+#! /usr/bin/vvp
+:ivl_version "12.0 (stable)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/system.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/vhdl_sys.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/vhdl_textio.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/v2005_math.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/va_math.vpi";
+S_0x55f99aad0a40 .scope module, "max4_tb" "max4_tb" 2 3;
+ .timescale -9 -12;
+v0x55f99aae3640_0 .var "a", 3 0;
+v0x55f99aae3730_0 .var "b", 3 0;
+v0x55f99aae3800_0 .net "y", 3 0, L_0x55f99aae3a70;  1 drivers
+S_0x55f99aad0bd0 .scope module, "dut" "max4" 2 7, 3 3 0, S_0x55f99aad0a40;
+ .timescale -9 -12;
+    .port_info 0 /INPUT 4 "a";
+    .port_info 1 /INPUT 4 "b";
+    .port_info 2 /OUTPUT 4 "y";
+v0x55f99aad0e00_0 .net *"_ivl_0", 0 0, L_0x55f99aae3900;  1 drivers
+v0x55f99aae3340_0 .net "a", 3 0, v0x55f99aae3640_0;  1 drivers
+v0x55f99aae3420_0 .net "b", 3 0, v0x55f99aae3730_0;  1 drivers
+v0x55f99aae34e0_0 .net "y", 3 0, L_0x55f99aae3a70;  alias, 1 drivers
+L_0x55f99aae3900 .cmp/gt 4, v0x55f99aae3640_0, v0x55f99aae3730_0;
+L_0x55f99aae3a70 .functor MUXZ 4, v0x55f99aae3730_0, v0x55f99aae3640_0, L_0x55f99aae3900, C4<>;
+    .scope S_0x55f99aad0a40;
+T_0 ;
+    %vpi_call 2 11 "$monitor", "t=%0d ns a=%0d b=%0d y=%0d", $time, v0x55f99aae3640_0, v0x55f99aae3730_0, v0x55f99aae3800_0 {0 0 0};
+    %end;
+    .thread T_0;
+    .scope S_0x55f99aad0a40;
+T_1 ;
+    %vpi_call 2 14 "$dumpfile", "max4.vcd" {0 0 0};
+    %vpi_call 2 15 "$dumpvars", 32'sb00000000000000000000000000000000, S_0x55f99aad0a40 {0 0 0};
+    %pushi/vec4 5, 0, 4;
+    %store/vec4 v0x55f99aae3640_0, 0, 4;
+    %pushi/vec4 9, 0, 4;
+    %store/vec4 v0x55f99aae3730_0, 0, 4;
+    %delay 20000, 0;
+    %pushi/vec4 11, 0, 4;
+    %store/vec4 v0x55f99aae3640_0, 0, 4;
+    %delay 10000, 0;
+    %pushi/vec4 14, 0, 4;
+    %store/vec4 v0x55f99aae3730_0, 0, 4;
+    %delay 25000, 0;
+    %pushi/vec4 15, 0, 4;
+    %store/vec4 v0x55f99aae3640_0, 0, 4;
+    %delay 15000, 0;
+    %vpi_call 2 22 "$finish" {0 0 0};
+    %end;
+    .thread T_1;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "max4_tb.v";
+    "max4.v";
