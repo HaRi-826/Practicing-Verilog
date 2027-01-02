@@ -5,6 +5,7 @@
 *.lxt2
 *.fst
 *.out
+*.txt
 
 # Editor / OS junk
 .DS_Store
