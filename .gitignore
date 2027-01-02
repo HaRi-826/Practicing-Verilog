@@ -6,7 +6,7 @@
 *.fst
 *.out
 *.txt
-
+*_sim
 # Editor / OS junk
 .DS_Store
 *~
